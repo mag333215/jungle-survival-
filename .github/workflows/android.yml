@@ -36,9 +36,9 @@ jobs:
           presets_to_export: Android
           use_preset_export_path: true
 
-      - name: Upload APK
+            - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Jungle-Survival-APK
-          path: builds/**/*.apk
+          path: build/JungleSurvival.apk
           if-no-files-found: error
