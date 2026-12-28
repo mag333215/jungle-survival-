@@ -40,4 +40,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Jungle-Survival-APK
-          path: build/JungleSurvival.apk
+          path: builds/**/*.apk
+          if-no-files-found: error
