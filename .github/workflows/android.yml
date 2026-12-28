@@ -1,0 +1,28 @@
+name: Build Jungle Survival APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: firebelley/godot-export@v6
+        with:
+          godot_execution_mode: headless
+          godot_version: 4.3.0
+          export_preset: Android
+          relative_project_path: ./
+          export_path: build/JungleSurvival.apk
+          archive_output: false
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jungle-Survival-APK
+          path: build/JungleSurvival.apk
